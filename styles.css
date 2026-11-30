@@ -228,6 +228,26 @@ input, textarea, select {
   white-space: nowrap;
 }
 
+.form-status {
+  margin: 0;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.form-status--success {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.form-status--error {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
 .section-padding {
   padding-block: var(--section-padding-y);
 }

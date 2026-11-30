@@ -264,6 +264,9 @@ export const translations = {
     form_message_placeholder: 'Please describe your requirements, product needs, or questions...',
     form_sending: 'Sending...',
     form_sent: 'Sent ✓',
+    form_success: 'Thank you. Your enquiry has been sent successfully.',
+    form_error: 'Your enquiry could not be sent. Please try again.',
+    form_validation_error: 'Please complete the required fields with a valid email address.',
   },
 
   ar: {
@@ -529,6 +532,9 @@ export const translations = {
     form_message_placeholder: 'يرجى وصف متطلباتك أو احتياجاتك من المنتجات أو أسئلتك...',
     form_sending: 'جارٍ الإرسال...',
     form_sent: 'تم الإرسال ✓',
+    form_success: 'شكرًا لك. تم إرسال استفسارك بنجاح.',
+    form_error: 'تعذر إرسال استفسارك. يرجى المحاولة مرة أخرى.',
+    form_validation_error: 'يرجى إكمال الحقول المطلوبة وإدخال بريد إلكتروني صالح.',
   }
 } as const;
 

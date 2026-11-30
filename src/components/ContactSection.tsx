@@ -12,19 +12,50 @@ const inquiryOptions = [
 
 export default function ContactSection() {
   const { language } = useLanguage();
-  const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'success' | 'error' | 'validation'>('idle');
 
-  const submitEnquiry = (event: FormEvent<HTMLFormElement>) => {
+  const submitEnquiry = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const payload = {
+      name: String(formData.get('full_name') ?? '').trim(),
+      company: String(formData.get('company') ?? '').trim(),
+      email: String(formData.get('email') ?? '').trim(),
+      phone: String(formData.get('phone') ?? '').trim(),
+      country: String(formData.get('country') ?? '').trim(),
+      inquiryType: String(formData.get('inquiry_type') ?? '').trim(),
+      productInterest: String(formData.get('inquiry_type') ?? '').trim(),
+      message: String(formData.get('message') ?? '').trim(),
+      language,
+      website: String(formData.get('website') ?? '').trim(),
+    };
+
+    setStatus('idle');
     setSending(true);
-    window.setTimeout(() => {
-      setSending(false);
-      setSubmitted(true);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        const result = await response.json().catch(() => null) as { error?: string } | null;
+        setStatus(result?.error ? 'validation' : 'error');
+        return;
+      }
+
       form.reset();
-      window.setTimeout(() => setSubmitted(false), 3000);
-    }, 1200);
+      setStatus('success');
+    } catch {
+      setStatus('error');
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -70,9 +101,22 @@ export default function ContactSection() {
                   <label className="form-label" htmlFor="message">{t(language, 'contact_form_message')}</label>
                   <textarea id="message" name="message" className="form-textarea" placeholder={t(language, 'form_message_placeholder')} required rows={6} />
                 </div>
+                <div className="visually-hidden" aria-hidden="true">
+                  <label htmlFor="website">Website</label>
+                  <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
+                </div>
                 <p className="form-note">{t(language, 'contact_form_note')}</p>
+                {status === 'success' && (
+                  <p className="form-status form-status--success" role="status">{t(language, 'form_success')}</p>
+                )}
+                {status === 'error' && (
+                  <p className="form-status form-status--error" role="alert">{t(language, 'form_error')}</p>
+                )}
+                {status === 'validation' && (
+                  <p className="form-status form-status--error" role="alert">{t(language, 'form_validation_error')}</p>
+                )}
                 <button type="submit" className="btn btn--primary btn--full contact-submit" disabled={sending}>
-                  <span>{sending ? t(language, 'form_sending') : submitted ? t(language, 'form_sent') : t(language, 'contact_form_submit')}</span>
+                  <span>{sending ? t(language, 'form_sending') : status === 'success' ? t(language, 'form_sent') : t(language, 'contact_form_submit')}</span>
                   <span className="btn__arrow" aria-hidden="true">→</span>
                 </button>
               </form>
