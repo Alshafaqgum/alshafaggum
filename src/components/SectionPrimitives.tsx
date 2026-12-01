@@ -2,33 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { t, tList, type TranslationKey } from '../data/siteContent';
-
-const unitedArabGumPattern = /(?:United Arab Gum(?: SPC| Company| Co\.)?|United Gum|الصمغ العربي المتحد|المتحدة للصمغ العربي|الشركة العربية المتحدة للصمغ|يونايتد أراب جم|يونايتد اراب جم|يونايتد جم)/gi;
-
-export function LinkedText({ text, className }: { text: string; className?: string }) {
-  const parts = text.split(unitedArabGumPattern);
-
-  return (
-    <>
-      {parts.map((part, index) => {
-        if (/^(?:United Arab Gum(?: SPC| Company| Co\.)?|United Gum|الصمغ العربي المتحد|المتحدة للصمغ العربي|الشركة العربية المتحدة للصمغ|يونايتد أراب جم|يونايتد اراب جم|يونايتد جم)$/i.test(part)) {
-          return (
-            <a
-              key={`${part}-${index}`}
-              href="https://www.unitedgum.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={className ? `underline hover:opacity-80 transition-opacity ${className}` : 'underline hover:opacity-80 transition-opacity'}
-            >
-              {part}
-            </a>
-          );
-        }
-        return <Fragment key={`${part}-${index}`}>{part}</Fragment>;
-      })}
-    </>
-  );
-}
+import { LinkedText } from './LinkedText';
 
 export function RichText({ children }: { children: string }) {
   const parts = children.split(/(<em>|<\/em>|<br\s*\/?>)/g);

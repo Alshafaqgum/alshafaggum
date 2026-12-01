@@ -3,7 +3,8 @@ import { useLanguage } from '../context/LanguageContext';
 import { mediaConfig } from '../data/mediaConfig';
 import { siteContent, t } from '../data/siteContent';
 import PlaceholderImage from './PlaceholderImage';
-import { LinkedText, SectionHeading } from './SectionPrimitives';
+import { LinkedText } from './LinkedText';
+import { SectionHeading } from './SectionPrimitives';
 
 const advantageIcons = ['🏭', '📦', '📐', '👥', '⚙️', '🚛', '🌍'];
 const previewAdvantages = ['adv1', 'adv3', 'adv5', 'adv6'] as const;

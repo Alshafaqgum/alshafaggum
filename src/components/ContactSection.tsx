@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { t } from '../data/siteContent';
-import { LinkedText } from './SectionPrimitives';
+import { LinkedText } from './LinkedText';
 
 const inquiryOptions = [
   ['product-info', 'contact_form_inquiry_opt2'],

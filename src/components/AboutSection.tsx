@@ -3,7 +3,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { mediaConfig } from '../data/mediaConfig';
 import { t } from '../data/siteContent';
 import PlaceholderImage from './PlaceholderImage';
-import { LinkedText } from './SectionPrimitives';
+import { LinkedText } from './LinkedText';
 
 export default function AboutSection({ fullPage = false }: { fullPage?: boolean }) {
   const { language } = useLanguage();

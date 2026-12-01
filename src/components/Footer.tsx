@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { siteContent, t } from '../data/siteContent';
-import { LinkedText } from './SectionPrimitives';
+import { LinkedText } from './LinkedText';
 
 export default function Footer() {
   const { language } = useLanguage();

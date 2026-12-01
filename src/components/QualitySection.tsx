@@ -2,7 +2,8 @@ import { useLanguage } from '../context/LanguageContext';
 import { mediaConfig } from '../data/mediaConfig';
 import { t } from '../data/siteContent';
 import PlaceholderImage from './PlaceholderImage';
-import { LinkedText, SectionHeading } from './SectionPrimitives';
+import { LinkedText } from './LinkedText';
+import { SectionHeading } from './SectionPrimitives';
 
 const commitments = [
   { icon: '📋', title: 'qc1', description: 'quality_commitment_1' },

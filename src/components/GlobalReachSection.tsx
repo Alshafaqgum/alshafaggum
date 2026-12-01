@@ -3,7 +3,8 @@ import { useLanguage } from '../context/LanguageContext';
 import { mediaConfig } from '../data/mediaConfig';
 import { siteContent, t } from '../data/siteContent';
 import PlaceholderImage from './PlaceholderImage';
-import { LinkedText, SectionHeading } from './SectionPrimitives';
+import { LinkedText } from './LinkedText';
+import { SectionHeading } from './SectionPrimitives';
 
 const locationCards = [
   { asset: mediaConfig.location[0], badge: 'bridge_role2', title: 'bridge_name2', description: 'bridge_loc2', detail: 'location_facility_desc' },
