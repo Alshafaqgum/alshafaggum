@@ -3,6 +3,33 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { t, tList, type TranslationKey } from '../data/siteContent';
 
+const unitedArabGumPattern = /(?:United Arab Gum(?: SPC| Company| Co\.)?|United Gum|الصمغ العربي المتحد|المتحدة للصمغ العربي|الشركة العربية المتحدة للصمغ|يونايتد أراب جم|يونايتد اراب جم|يونايتد جم)/gi;
+
+export function LinkedText({ text, className }: { text: string; className?: string }) {
+  const parts = text.split(unitedArabGumPattern);
+
+  return (
+    <>
+      {parts.map((part, index) => {
+        if (/^(?:United Arab Gum(?: SPC| Company| Co\.)?|United Gum|الصمغ العربي المتحد|المتحدة للصمغ العربي|الشركة العربية المتحدة للصمغ|يونايتد أراب جم|يونايتد اراب جم|يونايتد جم)$/i.test(part)) {
+          return (
+            <a
+              key={`${part}-${index}`}
+              href="https://www.unitedgum.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={className ? `underline hover:opacity-80 transition-opacity ${className}` : 'underline hover:opacity-80 transition-opacity'}
+            >
+              {part}
+            </a>
+          );
+        }
+        return <Fragment key={`${part}-${index}`}>{part}</Fragment>;
+      })}
+    </>
+  );
+}
+
 export function RichText({ children }: { children: string }) {
   const parts = children.split(/(<em>|<\/em>|<br\s*\/?>)/g);
   let emphasized = false;
@@ -19,7 +46,7 @@ export function RichText({ children }: { children: string }) {
           return null;
         }
         if (/^<br\s*\/?>$/.test(part)) return <br key={index} />;
-        return emphasized ? <em key={index}>{part}</em> : part;
+        return emphasized ? <em key={index}><LinkedText text={part} /></em> : <LinkedText key={index} text={part} />;
       })}
     </>
   );
@@ -49,7 +76,7 @@ export function PageHero({
         </nav>
         <p className="overline page-hero__overline">{t(language, overlineKey)}</p>
         <h1 className="page-hero__heading"><RichText>{t(language, headingKey)}</RichText></h1>
-        <p className="page-hero__sub">{t(language, descriptionKey)}</p>
+        <p className="page-hero__sub"><LinkedText text={t(language, descriptionKey)} /></p>
       </div>
     </section>
   );
@@ -72,7 +99,7 @@ export function SectionHeading({
     <div className={`section-header${centered ? ' section-header--centered' : ''}`} data-animate>
       {overline && <p className="overline">{t(language, overline)}</p>}
       <h2 className="section-heading"><RichText>{t(language, heading)}</RichText></h2>
-      {description && <p className="section-lead body-text">{t(language, description)}</p>}
+      {description && <p className="section-lead body-text"><LinkedText text={t(language, description)} /></p>}
     </div>
   );
 }
@@ -101,7 +128,7 @@ export function BrandBridge() {
               </div>}
               <div className={`brand-bridge__company${index === 1 ? ' brand-bridge__company--primary' : ''}`}>
                 <p className="brand-bridge__role">{t(language, company.role)}</p>
-                <h3 className="brand-bridge__name">{t(language, company.name)}</h3>
+                <h3 className="brand-bridge__name"><LinkedText text={t(language, company.name)} /></h3>
                 <p className="brand-bridge__loc">{t(language, company.location)}</p>
                 <ul className="brand-bridge__list" role="list">
                   {tList(language, company.items).map((item) => <li key={item}>{item}</li>)}
@@ -137,7 +164,7 @@ export function CtaBanner({
         <div className="cta-banner__inner" data-animate>
           <p className="overline cta-banner__overline">{t(language, overline)}</p>
           <h2 className="cta-banner__heading"><RichText>{t(language, heading)}</RichText></h2>
-          <p className="cta-banner__sub">{t(language, description)}</p>
+          <p className="cta-banner__sub"><LinkedText text={t(language, description)} /></p>
           <div className="cta-banner__actions">
             <Link to="/contact/" className="btn btn--gold btn--lg">
               <span>{t(language, primaryLabel)}</span><span className="btn__arrow" aria-hidden="true">→</span>

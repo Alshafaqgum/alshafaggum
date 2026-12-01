@@ -3,6 +3,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { mediaConfig } from '../data/mediaConfig';
 import { t } from '../data/siteContent';
 import PlaceholderImage from './PlaceholderImage';
+import { LinkedText } from './SectionPrimitives';
 
 export default function AboutSection({ fullPage = false }: { fullPage?: boolean }) {
   const { language } = useLanguage();
@@ -16,12 +17,12 @@ export default function AboutSection({ fullPage = false }: { fullPage?: boolean 
         <div className="two-col two-col--wide-right">
           <div className="two-col__text">
             <p className="overline" data-animate>{t(language, overline)}</p>
-            <h2 className="section-heading" id="about-heading" data-animate data-delay="1">{t(language, heading)}</h2>
-            <p className="body-lead" style={{ marginTop: '1.5rem' }} data-animate data-delay="2">{t(language, description)}</p>
+            <h2 className="section-heading" id="about-heading" data-animate data-delay="1"><LinkedText text={t(language, heading)} /></h2>
+            <p className="body-lead" style={{ marginTop: '1.5rem' }} data-animate data-delay="2"><LinkedText text={t(language, description)} /></p>
             {fullPage ? (
               <>
                 <p className="body-text" style={{ marginTop: '1.25rem' }} data-animate>{t(language, 'about_body2_full')}</p>
-                <p className="body-text" style={{ marginTop: '1.25rem' }} data-animate>{t(language, 'about_body3')}</p>
+                <p className="body-text" style={{ marginTop: '1.25rem' }} data-animate><LinkedText text={t(language, 'about_body3')} /></p>
               </>
             ) : null}
             <div className="about-actions" data-animate data-delay="3">

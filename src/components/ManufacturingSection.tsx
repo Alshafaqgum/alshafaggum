@@ -3,7 +3,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { mediaConfig } from '../data/mediaConfig';
 import { siteContent, t } from '../data/siteContent';
 import PlaceholderImage from './PlaceholderImage';
-import { SectionHeading } from './SectionPrimitives';
+import { LinkedText, SectionHeading } from './SectionPrimitives';
 
 const advantageIcons = ['🏭', '📦', '📐', '👥', '⚙️', '🚛', '🌍'];
 const previewAdvantages = ['adv1', 'adv3', 'adv5', 'adv6'] as const;
@@ -62,7 +62,7 @@ export default function ManufacturingSection({ preview = false }: { preview?: bo
             {advantageIcons.map((icon, index) => (
               <div className="advantage-card" key={index}>
                 <span className="advantage-card__icon" aria-hidden="true">{icon}</span>
-                <span className="advantage-card__text">{t(language, siteContent.advantages[index])}</span>
+                <span className="advantage-card__text"><LinkedText text={t(language, siteContent.advantages[index])} /></span>
               </div>
             ))}
           </div>

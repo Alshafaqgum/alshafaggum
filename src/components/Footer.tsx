@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { siteContent, t } from '../data/siteContent';
+import { LinkedText } from './SectionPrimitives';
 
 export default function Footer() {
   const { language } = useLanguage();
@@ -15,7 +16,7 @@ export default function Footer() {
               <span className="brand-wordmark__en">{t(language, 'brand_en')}</span>
               <span className="brand-wordmark__tagline">{t(language, 'brand_tagline')}</span>
             </Link>
-            <p className="footer__tagline">{t(language, 'footer_tagline')}</p>
+            <p className="footer__tagline"><LinkedText text={t(language, 'footer_tagline')} /></p>
           </div>
           <nav aria-label={t(language, 'footer_nav')}>
             <p className="footer__col-title">{t(language, 'footer_nav')}</p>
@@ -35,7 +36,7 @@ export default function Footer() {
               </p>
               <p className="footer__address footer__address--second">
                 <strong className="footer__office-label">{t(language, 'office_com_badge')}</strong><br />
-                <span>{t(language, 'office_com_name')}</span><br />
+                <span><LinkedText text={t(language, 'office_com_name')} /></span><br />
                 <span className="footer__office-location">{t(language, 'office_com_loc')}</span>
               </p>
             </div>
@@ -50,7 +51,7 @@ export default function Footer() {
         </div>
         <div className="footer__bottom">
           <p className="footer__copy">{t(language, 'footer_copy')}</p>
-          <p className="footer__copy footer__disclaimer">{t(language, 'footer_disclaimer')}</p>
+          <p className="footer__copy footer__disclaimer"><LinkedText text={t(language, 'footer_disclaimer')} /></p>
         </div>
       </div>
     </footer>

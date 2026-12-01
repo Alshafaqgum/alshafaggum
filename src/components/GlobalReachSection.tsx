@@ -3,7 +3,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { mediaConfig } from '../data/mediaConfig';
 import { siteContent, t } from '../data/siteContent';
 import PlaceholderImage from './PlaceholderImage';
-import { SectionHeading } from './SectionPrimitives';
+import { LinkedText, SectionHeading } from './SectionPrimitives';
 
 const locationCards = [
   { asset: mediaConfig.location[0], badge: 'bridge_role2', title: 'bridge_name2', description: 'bridge_loc2', detail: 'location_facility_desc' },
@@ -38,10 +38,10 @@ export default function GlobalReachSection({ preview = false }: { preview?: bool
             <div data-animate>
               <p className="overline">{t(language, 'reach_loc_overline')}</p>
               <h2 className="section-heading" id="location-heading">{t(language, 'reach_loc_heading')}</h2>
-              <p className="body-lead" style={{ marginTop: '1.5rem' }}>{t(language, 'reach_loc_body')}</p>
+              <p className="body-lead" style={{ marginTop: '1.5rem' }}><LinkedText text={t(language, 'reach_loc_body')} /></p>
               <p className="body-text" style={{ marginTop: '1rem' }}>{language === 'ar'
-                ? 'يعكس وجودنا في عُمان التزامنا ببناء منصة تصنيع تربط الإنتاج الصناعي بالطلب العالمي. ومن خلال المقر التجاري للصمغ العربي المتحد في مسقط، نصل بهذه القدرات التصنيعية إلى العملاء والشركاء التجاريين حول العالم.'
-                : "Our presence in Oman reflects our commitment to building a manufacturing platform that connects industrial production with global demand. Through United Arab Gum's commercial headquarters in Muscat, we extend this manufacturing capability to customers and business partners around the world."}</p>
+                ? <LinkedText text="يعكس وجودنا في عُمان التزامنا ببناء منصة تصنيع تربط الإنتاج الصناعي بالطلب العالمي. ومن خلال المقر التجاري للصمغ العربي المتحد في مسقط، نصل بهذه القدرات التصنيعية إلى العملاء والشركاء التجاريين حول العالم." />
+                : <LinkedText text="Our presence in Oman reflects our commitment to building a manufacturing platform that connects industrial production with global demand. Through United Arab Gum's commercial headquarters in Muscat, we extend this manufacturing capability to customers and business partners around the world." />}</p>
             </div>
             <div className="about-image-wrap" data-animate data-delay="2">
               <div className="two-col__image"><PlaceholderImage asset={mediaConfig.location[0]} /></div>
@@ -60,7 +60,7 @@ export default function GlobalReachSection({ preview = false }: { preview?: bool
                   <div className="location-card__image"><PlaceholderImage asset={card.asset} /></div>
                   <div className="location-card__body">
                     <span className="location-card__badge">{t(language, card.badge)}</span>
-                    <h3 className="location-card__title">{t(language, card.title)}</h3>
+                    <h3 className="location-card__title"><LinkedText text={t(language, card.title)} /></h3>
                     <p className="location-card__desc">{t(language, card.description)}</p>
                     {card.detail && <p className="location-card__desc location-card__detail">{t(language, card.detail)}</p>}
                   </div>
@@ -79,8 +79,8 @@ export default function GlobalReachSection({ preview = false }: { preview?: bool
             <div data-animate data-delay="2">
               <p className="overline">{t(language, 'reach_sc_overline')}</p>
               <h2 className="section-heading" id="supply-chain-heading">{t(language, 'reach_sc_heading')}</h2>
-              <p className="body-lead" style={{ marginTop: '1.5rem' }}>{t(language, 'reach_sc_body')}</p>
-              <p className="body-text" style={{ marginTop: '1rem' }}>{t(language, 'reach_sc_detail')}</p>
+              <p className="body-lead" style={{ marginTop: '1.5rem' }}><LinkedText text={t(language, 'reach_sc_body')} /></p>
+              <p className="body-text" style={{ marginTop: '1rem' }}><LinkedText text={t(language, 'reach_sc_detail')} /></p>
             </div>
           </div>
         </div>

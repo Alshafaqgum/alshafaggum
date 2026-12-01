@@ -2,7 +2,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { mediaConfig } from '../data/mediaConfig';
 import { t } from '../data/siteContent';
 import PlaceholderImage from './PlaceholderImage';
-import { SectionHeading } from './SectionPrimitives';
+import { LinkedText, SectionHeading } from './SectionPrimitives';
 
 const commitments = [
   { icon: '📋', title: 'qc1', description: 'quality_commitment_1' },
@@ -25,7 +25,7 @@ export default function QualitySection() {
               <p className="overline">{t(language, 'quality_philosophy_label')}</p>
               <h2 className="section-heading" id="quality-philosophy-heading">{t(language, 'qual_heading')}</h2>
               <p className="body-lead" style={{ marginTop: '1.5rem' }}>{t(language, 'qual_body')}</p>
-              <p className="body-text" style={{ marginTop: '1.25rem' }}>{t(language, 'quality_source_note')}</p>
+              <p className="body-text" style={{ marginTop: '1.25rem' }}><LinkedText text={t(language, 'quality_source_note')} /></p>
             </div>
             <div className="about-image-wrap" data-animate data-delay="2">
               <div className="two-col__image"><PlaceholderImage asset={mediaConfig.facility[3]} /></div>

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { t } from '../data/siteContent';
+import { LinkedText } from './SectionPrimitives';
 
 const inquiryOptions = [
   ['product-info', 'contact_form_inquiry_opt2'],
@@ -105,7 +106,7 @@ export default function ContactSection() {
                   <label htmlFor="website">Website</label>
                   <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
                 </div>
-                <p className="form-note">{t(language, 'contact_form_note')}</p>
+                <p className="form-note"><LinkedText text={t(language, 'contact_form_note')} /></p>
                 {status === 'success' && (
                   <p className="form-status form-status--success" role="status">{t(language, 'form_success')}</p>
                 )}
@@ -129,17 +130,19 @@ export default function ContactSection() {
               <h3 className="office-card__name">{t(language, 'office_mfg_name')}</h3>
               <p className="office-card__location">{t(language, 'office_mfg_loc')}</p>
               <p className="office-card__activity"><span aria-hidden="true">🏭</span>{t(language, 'contact_mfg_activity')}</p>
-              <p className="office-card__note">{language === 'ar' ? 'هذا هو موقع التصنيع. للاستفسارات التجارية والتصدير، يُرجى التواصل مع الصمغ العربي المتحد.' : 'This is the manufacturing site. For commercial and export enquiries, please contact United Arab Gum.'}</p>
+              <p className="office-card__note">{language === 'ar'
+                ? <LinkedText text="هذا هو موقع التصنيع. للاستفسارات التجارية والتصدير، يُرجى التواصل مع الصمغ العربي المتحد." />
+                : <LinkedText text="This is the manufacturing site. For commercial and export enquiries, please contact United Arab Gum." />}</p>
             </article>
             <article className="office-card" data-animate data-delay="2">
               <p className="office-card__badge">{t(language, 'office_com_badge')}</p>
-              <h3 className="office-card__name">{t(language, 'office_com_name')}</h3>
+              <h3 className="office-card__name"><LinkedText text={t(language, 'office_com_name')} /></h3>
               <p className="office-card__location">{t(language, 'office_com_loc')}</p>
               <p className="office-card__activity"><span aria-hidden="true">🌍</span>{t(language, 'contact_com_activity')}</p>
-              <p className="office-card__note">{t(language, 'office_com_note')}</p>
+              <p className="office-card__note"><LinkedText text={t(language, 'office_com_note')} /></p>
             </article>
             <div className="contact-routing-note" data-animate data-delay="3">
-              <p><strong>{t(language, 'contact_routing_heading')}</strong><br />{t(language, 'contact_routing_body')}</p>
+              <p><strong>{t(language, 'contact_routing_heading')}</strong><br /><LinkedText text={t(language, 'contact_routing_body')} /></p>
             </div>
           </div>
         </div>
